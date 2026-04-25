@@ -1,0 +1,76 @@
+{
+  "version": 2,
+  "public": true,
+  "builds": [
+    {
+      "src": "api/index.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "*.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "*.css",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "*.js",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "assets/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "api/index.js"
+    },
+    {
+      "src": "/_vercel(.*)",
+      "status": 301,
+      "headers": { "Location": "/" }
+    },
+    {
+      "src": "/login",
+      "status": 301,
+      "headers": { "Location": "/" }
+    },
+    {
+      "src": "/auth(.*)",
+      "status": 301,
+      "headers": { "Location": "/" }
+    },
+    {
+      "src": "/authentication(.*)",
+      "status": 301,
+      "headers": { "Location": "/" }
+    },
+    {
+      "src": "/(.*)",
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
+        "Access-Control-Allow-Headers": "X-Requested-With, Content-Type, Accept, Authorization",
+        "X-Middleware-Skip-Auth": "true",
+        "X-Vercel-Skip-Auth": "true",
+        "X-Auth-Return-Redirect": "/",
+        "X-Auth-Skip": "true"
+      },
+      "continue": true
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/",
+      "dest": "/index.html"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/$1"
+    }
+  ]
+}
